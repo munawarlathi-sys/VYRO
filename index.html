@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO - TikTok Jaisi App</title>
+<style>
+body{ background:black; color:white; font-family:Arial; margin:0; }
+.top{ display:flex; justify-content:space-around; padding:12px; background:#000; font-weight:bold; border-bottom:1px solid #333; }
+.video-area{ position:relative; text-align:center; }
+video{ width:100%; height:520px; object-fit:cover; background:#222; }
+.right{ position:absolute; right:10px; bottom:120px; display:flex; flex-direction:column; gap:12px; }
+.right button{ width:50px; height:50px; border-radius:50%; border:none; font-size:20px; }
+.bottom-info{ position:absolute; left:10px; bottom:110px; text-align:left; }
+.bottom{ display:flex; justify-content:space-around; background:black; padding:10px; position:fixed; bottom:0; width:100%; border-top:1px solid #333; }
+.bottom button{ background:none; color:white; border:none; font-size:14px; }
+.plus{ background:white !important; color:black !important; font-size:25px !important; width:50px !important; border-radius:10px !important; }
+.create-box{ background:#111; padding:15px; margin:10px; border-radius:15px; text-align:center; }
+.create-box button{ background:#fe2c55; color:white; border:none; padding:10px 15px; border-radius:20px; margin:5px; }
+</style>
+</head>
+<body>
+<div class="top"><span>LIVE</span><span>Following</span><span>For You</span><span>Explore</span><span>🔍</span></div>
+<div class="video-area">
+<video id="v" controls></video>
+<div class="right">
+<button onclick="follow()">+</button>
+<button onclick="like()">❤️</button>
+<button onclick="comment()">💬</button>
+<button onclick="save()">🔖</button>
+<button onclick="share()">↗️</button>
+<button onclick="repost()">🔁</button>
+<button>🎵</button>
+</div>
+<div class="bottom-info"><b>@munawar_lathi ✅</b><br>Meri Pehli VYRO Video 🔥 #vyro #viral<br>🎵 Original Sound - Munawar<p id="msg" style="color:yellow;"></p></div>
+</div>
+<div class="create-box">
+<h3>🎬 Video Banao - TikTok Jaisa</h3>
+<input type="file" id="file" accept="video/*"><br><br>
+<button>Filter</button><button>Effect</button><button>Music</button><button>Text</button><button>Sticker</button><br>
+<button>Trim</button><button>Duet</button><button>Stitch</button><button>Timer</button><button onclick="alert('LIVE Shuru Ho Gaya!')">🔴 LIVE</button><br>
+<button onclick="alert('Video Post Ho Gayi!')">Post Karo ✅</button>
+</div>
+<br><br><br>
+<div class="bottom">
+<button>🏠<br>Home</button><button>👥<br>Friends</button><button class="plus">+</button><button>💬<br>Inbox</button><button>👤<br>Profile</button>
+</div>
+<script>
+document.getElementById("file").onchange=function(e){ document.getElementById("v").src=URL.createObjectURL(e.target.files[0]); }
+function follow(){ document.getElementById("msg").innerText="Follow Kar Liya ✅"; }
+function like(){ document.getElementById("msg").innerText="Like Kar Diya ❤️"; }
+function comment(){ let c=prompt("Comment Likho:"); if(c) document.getElementById("msg").innerText="Tumhara Comment: "+c; }
+function save(){ document.getElementById("msg").innerText="Video Save Ho Gayi 🔖"; }
+function share(){ document.getElementById("msg").innerText="Link Copy Ho Gaya ↗️"; }
+function repost(){ document.getElementById("msg").innerText="Repost Ho Gaya 🔁"; }
+</script>
+</body>
+</html>
